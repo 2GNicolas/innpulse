@@ -1,13 +1,21 @@
+'use client';
 import React from 'react';
 import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Contact() {
   return (
-    <section className="bg-white pb-24">
+    <section id="contacto" className="bg-white pb-24">
       <div className="container mx-auto px-6">
         
         {/* CTA Banner */}
-        <div className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 rounded-[2rem] p-10 md:p-16 mb-24 relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 rounded-[2rem] p-10 md:p-16 mb-24 relative overflow-hidden flex flex-col md:flex-row items-center justify-between"
+        >
           <div className="absolute top-0 right-0 w-1/2 h-full bg-white/10 skew-x-12 translate-x-20 mix-blend-overlay"></div>
           <div className="relative z-10 max-w-xl text-white mb-8 md:mb-0">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">¿Listo para impulsar tu negocio?</h2>
@@ -17,12 +25,17 @@ export default function Contact() {
             Hablemos ahora
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
-        </div>
+        </motion.div>
 
         {/* Contact Form & Info */}
         <div className="grid lg:grid-cols-2 gap-16">
           
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <div className="inline-block px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-600 text-xs font-semibold tracking-wider uppercase mb-6">
               CONTÁCTANOS
             </div>
@@ -68,9 +81,15 @@ export default function Contact() {
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-200">
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-200"
+          >
             <form className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
@@ -95,7 +114,7 @@ export default function Contact() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
-          </div>
+          </motion.div>
 
         </div>
       </div>
